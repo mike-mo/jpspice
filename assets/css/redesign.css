@@ -39,12 +39,21 @@ h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.05; }
 .hero-tagline { font: 600 36px/1.1 var(--display); }
 .hero-tagline .eyebrow { margin-bottom: 8px; font-family: var(--body); font-weight: 400; }
 .hero-lede { max-width: 38ch; line-height: 1.45; }
-.banner { display: block; }
+.banner { position: relative; }
 .banner img {
   width: 100%; height: auto;
   -webkit-mask-image: linear-gradient(transparent, #000 5%, #000 93%, transparent);
   mask-image: linear-gradient(transparent, #000 5%, #000 93%, transparent);
 }
+
+/* Each link covers one jar, lid to base. Positions are measured from the image. */
+.jar { position: absolute; border-radius: 14px; }
+.jar-taco { inset: 13% 68.4% 20.5% 12.7%; }
+.jar-original { inset: 11.5% 39.1% 8.2% 38.6%; }
+.jar-spicy { inset: 13% 12.5% 20.5% 68.7%; }
+.jar::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(closest-side, rgb(255 255 255 / 0.32), transparent); opacity: 0; transition: opacity 160ms ease; }
+@media (hover: hover) { .jar:hover::before { opacity: 1; } }
+.jar:focus-visible { outline: 3px solid var(--ink); outline-offset: 0; box-shadow: 0 0 0 6px var(--ivory-light); }
 
 /* ---------- Repeating arch ---------- */
 .arches { display: flex; justify-content: center; gap: 8px; }
@@ -185,4 +194,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; margin-t
     @keyframes slide-out { from { transform: none; } }
   }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .jar::before { transition: none; }
+}
