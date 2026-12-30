@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 264" role="img" aria-label="Just Pure Spice wordmark">
+  <defs>
+    <path id="leaf" d="M0 0 C6 -4 15 -4 22 0 C15 4 6 4 0 0 Z"/>
+  </defs>
+  <rect x="12" y="12" width="456" height="240" fill="none" stroke="#1b1712" stroke-width="2"/>
+  <rect x="18" y="18" width="444" height="228" fill="none" stroke="#1b1712" stroke-width="0.8"/>
+  <g fill="#1b1712">
+    <path d="M240 33 C238 44 240 52 240 60" fill="none" stroke="#1b1712" stroke-width="1.4"/>
+    <use href="#leaf" transform="translate(240 43) rotate(-32) scale(0.72)"/>
+    <use href="#leaf" transform="translate(240 51) rotate(-44) scale(0.6)"/>
+    <use href="#leaf" transform="translate(240 43) rotate(212) scale(0.72)"/>
+    <use href="#leaf" transform="translate(240 51) rotate(224) scale(0.6)"/>
+    <circle cx="240" cy="35" r="2.4"/>
+  </g>
+  <g fill="#1b1712" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21">
+    <text x="240" y="90" textLength="404">CHEF-CREATED SPICE BLENDS</text>
+    <text x="240" y="147" textLength="404" font-size="53">Just Pure Spice</text>
+    <text x="240" y="205" textLength="376">SMALL BATCH &#183; HAND BLENDED</text>
+    <text x="240" y="233" textLength="164">EST. MMXXIV</text>
+  </g>
+  <g stroke="#1b1712" stroke-width="1">
+    <line x1="146" y1="171" x2="224" y2="171"/>
+    <line x1="256" y1="171" x2="334" y2="171"/>
+  </g>
+  <rect x="236" y="167" width="8" height="8" transform="rotate(45 240 171)" fill="#1b1712"/>
+</svg>

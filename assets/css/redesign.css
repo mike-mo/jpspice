@@ -1,0 +1,188 @@
+/* Redesigned landing page (preview.html). Standalone: site.css is not loaded or changed. */
+
+:root {
+  --ivory: #f4efe2;
+  --ivory-light: #fbf8f1;
+  --wall: #eee0c9;
+  --ink: #1b1712;
+  --ink-soft: #4a4035;
+  --line: #d8cbb2;
+  --sage: #dde3c8;
+  --sage-deep: #8b9a66;
+  --olive: #4d5531;
+  --marigold: #f5c955;
+  --marigold-deep: #d18a12;
+  --chili: #a3231a;
+  --chili-bright: #dd4b33;
+  --night: #150c08;
+  --display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --body: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --gutter: clamp(22px, 5vw, 72px);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--ivory); color: var(--ink);
+  font: 20px/1.6 var(--body); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3, p { margin: 0; }
+h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.05; }
+.eyebrow { display: block; font-size: 14px; line-height: 1.5; letter-spacing: 0.17em; text-transform: uppercase; }
+
+/* ---------- Morning: hero ---------- */
+.hero { background: linear-gradient(var(--ivory), var(--wall) 190px 60%, var(--ivory)); }
+.hero-copy { display: grid; justify-items: center; gap: 12px; padding: 32px var(--gutter) 10px; text-align: center; }
+.hero h1 { width: 100%; }
+.hero h1 img { width: min(100%, 320px); height: auto; margin: 0 auto; }
+.hero-tagline { font: 600 36px/1.1 var(--display); }
+.hero-tagline .eyebrow { margin-bottom: 8px; font-family: var(--body); font-weight: 400; }
+.hero-lede { max-width: 38ch; line-height: 1.45; }
+.banner { display: block; }
+.banner img {
+  width: 100%; height: auto;
+  -webkit-mask-image: linear-gradient(transparent, #000 5%, #000 93%, transparent);
+  mask-image: linear-gradient(transparent, #000 5%, #000 93%, transparent);
+}
+
+/* ---------- Repeating arch ---------- */
+.arches { display: flex; justify-content: center; gap: 8px; }
+.arches i { width: 24px; height: 32px; border-radius: 12px 12px 0 0; background: #e9a820; }
+.arches i:nth-child(2) { background: var(--sage-deep); }
+.arches i:nth-child(3) { background: #b52a20; }
+.arch-frame { position: relative; isolation: isolate; width: 100%; max-width: 560px; }
+.arch-frame::before {
+  content: ""; position: absolute; z-index: -1; inset: 0;
+  border-radius: 999px 999px 0 0; background: var(--arch); transform: translate(var(--shift), 26px);
+}
+.arch-frame img { width: 100%; height: auto; border-radius: 999px 999px 0 0; }
+
+/* ---------- Chapters ---------- */
+.collection-head { padding: 84px var(--gutter) 76px; text-align: center; }
+.collection-head h2 { margin: 12px 0 14px; font-size: clamp(38px, 5vw, 64px); }
+.chapter-inner {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center; gap: clamp(44px, 8vw, 120px);
+  max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter);
+}
+.chapter h3 { margin-bottom: 14px; font-size: clamp(66px, 9vw, 124px); line-height: 1; letter-spacing: -0.01em; }
+.cue { font: italic 400 clamp(23px, 2.2vw, 29px)/1.3 var(--body); margin-bottom: 14px; }
+.chapter-copy > p:not(.cue) { max-width: 34ch; margin-top: 20px; }
+.chapter-copy .use { padding-top: 20px; border-top: 1px solid currentColor; }
+.use .eyebrow { margin-bottom: 6px; }
+
+.collection-note { margin-bottom: 28px; color: var(--ink-soft); font-size: 18px; font-style: italic; }
+
+/* One template for every blend. A chapter only sets its colors; Taco also swaps sides. */
+.chapter {
+  display: grid; grid-template-columns: 58fr 42fr; align-items: center; gap: clamp(40px, 6vw, 100px);
+  padding: 116px 0 120px; background: var(--panel); color: var(--text);
+}
+.chapter .cue, .chapter .eyebrow { color: var(--accent); }
+.chapter-copy { padding-right: var(--gutter); }
+.frame { --round: 0 30% 0 0 / 0 40.5% 0 0; --shift: 24px; position: relative; display: block; isolation: isolate; }
+.frame img { width: 100%; height: auto; border-radius: var(--round); }
+.frame::before {
+  content: ""; position: absolute; z-index: -1; inset: 0; border-radius: var(--round);
+  background: var(--arch); transform: translate(var(--shift), -24px);
+}
+.original { --panel: var(--sage); --arch: var(--sage-deep); --text: var(--ink); --accent: var(--olive); }
+.taco { --panel: var(--marigold); --arch: var(--marigold-deep); --text: var(--ink); --accent: #6a3a00; }
+.spicy { --panel: var(--chili); --arch: var(--chili-bright); --text: var(--ivory-light); --accent: #ffd2b8; }
+.taco { grid-template-columns: 42fr 58fr; }
+.taco .frame { --round: 30% 0 0 0 / 40.5% 0 0 0; --shift: -24px; order: 2; }
+.taco .chapter-copy { justify-self: end; padding: 0 0 0 var(--gutter); }
+
+/* ---------- Dusk: the kitchen rises over the red as one wide arch ---------- */
+.dusk { background: var(--chili); }
+.maker {
+  --arch: #b8481c; --shift: 26px;
+  padding: 170px 0 190px; color: #eadfce; border-radius: 50% 50% 0 0 / 130px 130px 0 0;
+  background: radial-gradient(ellipse 46% 46% at 74% 48%, #57230f, transparent) var(--night);
+}
+.maker .arch-frame { order: 2; justify-self: end; max-width: 520px; }
+.maker h2 { margin: 10px 0 24px; color: var(--ivory-light); font-size: clamp(40px, 4.8vw, 66px); }
+.maker .cue, .maker .eyebrow { color: #ffc46b; }
+.maker-copy > p:not(.cue) + p { margin-top: 18px; }
+
+/* ---------- Back to ivory ---------- */
+.dawn { background: var(--night); }
+.closing {
+  position: relative; padding: 92px var(--gutter) 56px; text-align: center;
+  background: var(--ivory); border-radius: 50% 50% 0 0 / 130px 130px 0 0; margin-top: -1px;
+}
+.contact {
+  display: flex; align-items: center; gap: 22px; width: 100%; max-width: 430px; margin: 34px auto 0; padding: 26px 32px;
+  border: 1px solid var(--line); background: var(--ivory-light); color: var(--ink); text-align: left; text-decoration: none;
+}
+.contact svg { flex: none; }
+.contact h2 { font-size: clamp(32px, 5vw, 42px); }
+.handle { display: block; margin-top: 6px; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 0.2em; }
+.contact:hover, footer a:hover { background: #ece2cf; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
+.stamps { display: flex; justify-content: center; gap: clamp(14px, 4vw, 34px); margin-top: 44px; }
+.stamps img { width: clamp(130px, 38vw, 150px); height: auto; }
+footer { padding: 34px var(--gutter) 56px; background: var(--ivory); color: var(--ink-soft); text-align: center; font-size: 17px; }
+footer p { margin-top: 6px; }
+.fine { font-style: italic; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; padding: 6px 12px; color: inherit; text-underline-offset: 0.2em; }
+
+/* ---------- Desktop: contained header beside a group photo that stops at 790px ---------- */
+@media (min-width: 1001px) {
+  body { font-size: 21px; }
+  .eyebrow { font-size: 16px; }
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 36fr) minmax(0, 64fr); align-items: center; gap: clamp(36px, 4vw, 60px);
+    padding: 44px max(var(--gutter), (100% - 1290px) / 2) 20px;
+  }
+  .hero-copy { justify-items: start; gap: 22px; padding: 0; text-align: left; }
+  .hero h1 img { width: min(100%, 400px); margin: 0 0 6px -9px; }
+  .hero-tagline { font-size: clamp(38px, 3.8vw, 54px); }
+  .hero-tagline .eyebrow { margin-bottom: 10px; }
+  .hero-lede { max-width: 30ch; }
+  .banner img { border-radius: 110px 110px 0 0; -webkit-mask-image: none; mask-image: none; }
+  .collection-head { padding-top: 64px; }
+  .collection-note { font-size: 20px; }
+  footer { font-size: 18px; }
+}
+@media (min-width: 1600px) { body { font-size: 22px; } }
+/* Blend photos stop growing here too. */
+@media (min-width: 1921px) { .chapter { padding-inline: calc((100% - 1920px) / 2); } }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1000px) {
+  .chapter-inner { gap: 52px; }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 700px) {
+  body { font-size: 19px; }
+  .hero-copy { padding-top: 26px; }
+  .hero h1 img { width: min(100%, 300px); }
+  .hero-tagline { font-size: 34px; }
+  .collection-head { padding: 58px var(--gutter) 50px; }
+  .chapter-inner { grid-template-columns: minmax(0, 1fr); gap: 58px; }
+  .chapter h3 { font-size: 78px; }
+  .chapter-copy > p:not(.cue) { max-width: none; }
+  .arch-frame::before { transform: translate(calc(var(--shift) * 0.4), 16px); }
+  .chapter, .taco { grid-template-columns: minmax(0, 1fr); gap: 34px; padding: 64px 0 72px; }
+  .chapter-copy, .taco .chapter-copy { justify-self: stretch; padding: 0 var(--gutter); }
+  /* The curve moves to the dish side, clear of the jar. */
+  .frame { --round: 36% 0 0 0 / 45% 0 0 0; --shift: -12px; margin-left: 34px; }
+  .taco .frame { --round: 0 36% 0 0 / 0 45% 0 0; --shift: 12px; order: 0; margin: 0 34px 0 0; }
+  .frame::before { transform: translate(var(--shift), -14px); }
+  .maker .arch-frame { order: 0; }
+  .maker { padding: 96px 0 120px; border-radius: 50% 50% 0 0 / 60px 60px 0 0; background: radial-gradient(ellipse 110% 34% at 50% 26%, #57230f, transparent) var(--night); }
+  .closing { padding-top: 62px; border-radius: 50% 50% 0 0 / 60px 60px 0 0; }
+  .contact { padding: 24px 18px; gap: 16px; }
+}
+
+/* The colored arch slides out from behind each picture as it scrolls into view. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .arch-frame::before, .frame::before { animation: slide-out linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
+    @keyframes slide-out { from { transform: none; } }
+  }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
